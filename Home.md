@@ -1,7 +1,3 @@
-# DATABASE
-
-# LANGUAGE
-
 # LIBRARY
 
 ## Html Agility Pack
