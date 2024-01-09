@@ -90,3 +90,12 @@
 
 ### MVC vs MVVM
 
+- MVC: Khi phát triển ứng dụng web, cần tách biệt rõ ràng giữa logic nghiệp vụ và giao diện người dùng, và nhanh chóng phát triển.
+
+- MVVM: Khi phát triển ứng dụng desktop/mobile, có giao diện người dùng phức tạp và cần data binding mạnh mẽ, cũng như tách biệt logic giao diện từ logic nghiệp vụ.
+
+### CQRS vs DDD
+
+- CQRS: Khi cần tối ưu hóa hiệu suất và quản lý độc lập giữa các thao tác đọc và ghi trong hệ thống phức tạp.
+
+- DDD: Khi phát triển một hệ thống lớn và phức tạp với yêu cầu sâu sắc về mô hình hóa và giải quyết vấn đề kinh doanh.
