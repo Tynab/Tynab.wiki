@@ -50,7 +50,8 @@
 
 - Nguyên tắc phụ thuộc đảo ngược: Trong Clean Architecture, sự phụ thuộc giữa các thành phần là từ bên ngoài vào bên trong. Điều này có nghĩa là các thành phần ở tầng ngoài cùng (ví dụ: giao diện người dùng) phụ thuộc vào code ở tầng trong cùng (ví dụ: logic nghiệp vụ), chứ không ngược lại.
 
-### N-Layer (N-Tier Architecture)
+### N-Layer
+N-Tier Architecture
 
 - Presentation Layer: Đây là lớp giao diện người dùng (UI). Nó chịu trách nhiệm hiển thị dữ liệu cho người dùng và thu thập thông tin nhập từ người dùng. Lớp này tương tác với Business Layer để gửi và nhận dữ liệu.
 
@@ -58,7 +59,8 @@
 
 - Data Access Layer: Lớp này chịu trách nhiệm tương tác với cơ sở dữ liệu hoặc bất kỳ nguồn dữ liệu nào khác. Nó cung cấp một giao diện để Business Layer có thể truy cập và thao tác dữ liệu mà không cần biết chi tiết về cách dữ liệu được lưu trữ và truy xuất.
 
-### EDA (Event-Driven Architecture)
+### EDA
+Event-Driven Architecture
 
 - Event: Là trung tâm của EDA. Một sự kiện là một đối tượng nhẹ, thường chứa thông tin về một thay đổi hoặc hành động nào đó xảy ra trong hệ thống. Ví dụ: một sự kiện có thể là "Đơn hàng mới", "Cập nhật hàng tồn kho", v.v.
 
@@ -72,7 +74,8 @@
 
 - Scalability & Flexibility: EDA cho phép hệ thống dễ dàng mở rộng và thích ứng với các thay đổi. Các thành phần có thể được thêm vào hoặc thay đổi mà không ảnh hưởng đến phần còn lại của hệ thống.
 
-### SOA (Service-Oriented Architecture)
+### SOA
+Service-Oriented Architecture
 
 - Services: Trong SOA, một dịch vụ là một đơn vị chức năng độc lập và tự chứa. Mỗi dịch vụ cung cấp một chức năng kinh doanh cụ thể, như xử lý đơn hàng, quản lý khách hàng, v.v.
 
@@ -88,14 +91,66 @@
 
 ## Compare
 
-### MVC vs MVVM
+### MVC
 
-- MVC: Khi phát triển ứng dụng web, cần tách biệt rõ ràng giữa logic nghiệp vụ và giao diện người dùng, và nhanh chóng phát triển.
+- Ưu điểm: Rõ ràng, tách biệt trách nhiệm giữa giao diện người dùng, logic nghiệp vụ, và truy cập dữ liệu.
 
-- MVVM: Khi phát triển ứng dụng desktop/mobile, có giao diện người dùng phức tạp và cần data binding mạnh mẽ, cũng như tách biệt logic giao diện từ logic nghiệp vụ.
+- Nhược điểm: Có thể khó mở rộng với các ứng dụng lớn và phức tạp.
 
-### CQRS vs DDD
+- Ứng dụng: Chủ yếu cho các ứng dụng web, giúp quản lý mã nguồn và bảo trì dễ dàng.
 
-- CQRS: Khi cần tối ưu hóa hiệu suất và quản lý độc lập giữa các thao tác đọc và ghi trong hệ thống phức tạp.
+### MVVM
 
-- DDD: Khi phát triển một hệ thống lớn và phức tạp với yêu cầu sâu sắc về mô hình hóa và giải quyết vấn đề kinh doanh.
+- Ưu điểm: Hỗ trợ ràng buộc dữ liệu (data binding), giảm mã boilerplate, tốt cho các ứng dụng có giao diện phức tạp.
+
+- Nhược điểm: Cần thời gian để hiểu và triển khai đúng cách.
+
+- Ứng dụng: Phổ biến trong WPF, Xamarin, và các ứng dụng cần tương tác giao diện người dùng mạnh mẽ.
+
+### CQRS
+
+- Ưu điểm: Tối ưu hóa hiệu suất bằng cách tách rõ ràng giữa hành động đọc và viết.
+
+- Nhược điểm: Tăng phức tạp, không phù hợp với mọi loại ứng dụng.
+
+- Ứng dụng: Hữu ích cho các hệ thống có yêu cầu cao về hiệu suất và phân tách logic đọc/viết.
+
+### DDD
+
+- Ưu điểm: Tập trung vào logic kinh doanh và mô hình hóa phức tạp, tăng cường khả năng bảo trì và mở rộng.
+
+- Nhược điểm: Cần sự tham gia của chuyên gia kinh doanh, có thể quá phức tạp cho các ứng dụng nhỏ.
+
+- Ứng dụng: Phù hợp với các ứng dụng phức tạp cần sự hiểu biết sâu sắc về lĩnh vực kinh doanh.
+
+### Clean Architecture:
+
+- Ưu điểm: Tách biệt mối quan tâm, dễ thay đổi công nghệ, tăng khả năng bảo trì và mở rộng.
+
+- Nhược điểm: Có thể tốn công sức để thiết lập và duy trì.
+
+- Ứng dụng: Thích hợp cho các ứng dụng cần mức độ cao về sự tách biệt và linh hoạt.
+
+### N-Layer
+
+- Ưu điểm: Cấu trúc rõ ràng và đơn giản, dễ hiểu và triển khai.
+
+- Nhược điểm: Có thể gặp vấn đề về hiệu suất và mở rộng với lớp dữ liệu và kinh doanh.
+
+- Ứng dụng: Phù hợp cho hầu hết các loại ứng dụng, từ nhỏ đến lớn.
+
+### EDA
+
+- Ưu điểm: Linh hoạt, phản ứng nhanh với sự kiện, tốt cho môi trường phân tán và thời gian thực.
+
+- Nhược điểm: Quản lý sự kiện có thể trở nên phức tạp, khó debug.
+
+- Ứng dụng: Hữu ích cho IoT, microservices, và các hệ thống cần xử lý sự kiện nhanh chóng.
+
+### SOA
+
+- Ưu điểm: Tích hợp linh hoạt, tái sử dụng dịch vụ, tốt cho tích hợp hệ thống lớn.
+
+- Nhược điểm: Quản lý và bảo mật dịch vụ có thể phức tạp.
+
+- Ứng dụng: Hữu ích cho các doanh nghiệp cần tích hợp nhiều hệ thống và dịch vụ.
