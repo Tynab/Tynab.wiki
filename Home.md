@@ -26,7 +26,9 @@ Interface Segregation Principle: Không nên buộc các lớp phải sử dụn
 
 > Ví dụ: Thay vì có một giao diện lớn với nhiều phương thức, chia nó thành nhiều giao diện nhỏ hơn, mỗi giao diện phục vụ một mục đích cụ thể.
 
-### Dependency Inversion Principle (DIP): Các module cấp cao không nên phụ thuộc vào các module cấp thấp. Cả hai nên phụ thuộc vào các trừu tượng. Trừu tượng không nên phụ thuộc vào chi tiết, nhưng chi tiết nên phụ thuộc vào trừu tượng.
+### DIP
+
+Dependency Inversion Principle: Các module cấp cao không nên phụ thuộc vào các module cấp thấp. Cả hai nên phụ thuộc vào các trừu tượng. Trừu tượng không nên phụ thuộc vào chi tiết, nhưng chi tiết nên phụ thuộc vào trừu tượng.
 
 > Ví dụ: Thay vì lớp EmailService phụ thuộc trực tiếp vào lớp SmtpClient, cả hai nên phụ thuộc vào một giao diện IEmailService.
 
