@@ -38,7 +38,8 @@
 
 - Repositories and Services: Repositories quản lý việc truy cập dữ liệu cho các thực thể, trong khi Services chứa logic nghiệp vụ không thuộc về một thực thể cụ thể nào.
 
-### Clean Architecture
+### CA
+Clean Architecture
 
 - Tách biệt Các mối quan tâm: Clean Architecture nhấn mạnh việc tách biệt rõ ràng các mối quan tâm trong ứng dụng, chẳng hạn như logic nghiệp vụ, giao diện người dùng, lưu trữ dữ liệu, v.v.
 
@@ -123,7 +124,7 @@ Service-Oriented Architecture
 
 - Ứng dụng: Phù hợp với các ứng dụng phức tạp cần sự hiểu biết sâu sắc về lĩnh vực kinh doanh.
 
-### Clean Architecture:
+### CA
 
 - Ưu điểm: Tách biệt mối quan tâm, dễ thay đổi công nghệ, tăng khả năng bảo trì và mở rộng.
 
