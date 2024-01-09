@@ -1,3 +1,55 @@
+# PRINCIPLE
+
+## SOLID
+
+### SRP
+
+Single Responsibility Principle: Mỗi lớp (class) nên chỉ có một lý do để thay đổi. Điều này có nghĩa là một lớp nên chỉ thực hiện một chức năng cụ thể.
+
+> Ví dụ: Một lớp User chỉ quản lý thông tin người dùng, trong khi một lớp UserDatabase quản lý tất cả các hoạt động liên quan đến lưu trữ và truy xuất thông tin người dùng từ cơ sở dữ liệu.
+
+### OCP
+
+Open/Closed Principle: Các phần mềm nên mở cho việc mở rộng nhưng đóng cho việc sửa đổi. Nói cách khác, bạn nên có thể thêm chức năng mới mà không cần sửa đổi mã hiện có.
+
+> Ví dụ: Sử dụng kỹ thuật kế thừa và đa hình để mở rộng chức năng của một lớp mà không cần sửa đổi lớp đó.
+
+### LSP
+
+Liskov Substitution Principle: Các lớp con nên có thể thay thế cho lớp cha mà không làm ảnh hưởng đến tính chính xác của chương trình.
+
+> Ví dụ: Nếu có một lớp Bird và một lớp con Duck, bạn nên có thể sử dụng lớp Duck ở mọi nơi mà lớp Bird được sử dụng mà không ảnh hưởng đến chức năng của chương trình.
+
+### ISP
+
+Interface Segregation Principle: Không nên buộc các lớp phải sử dụng các phương thức mà chúng không cần. Các giao diện nhỏ hơn, chuyên biệt hơn thường tốt hơn.
+
+> Ví dụ: Thay vì có một giao diện lớn với nhiều phương thức, chia nó thành nhiều giao diện nhỏ hơn, mỗi giao diện phục vụ một mục đích cụ thể.
+
+### Dependency Inversion Principle (DIP): Các module cấp cao không nên phụ thuộc vào các module cấp thấp. Cả hai nên phụ thuộc vào các trừu tượng. Trừu tượng không nên phụ thuộc vào chi tiết, nhưng chi tiết nên phụ thuộc vào trừu tượng.
+
+> Ví dụ: Thay vì lớp EmailService phụ thuộc trực tiếp vào lớp SmtpClient, cả hai nên phụ thuộc vào một giao diện IEmailService.
+
+## Dependency Injection
+
+### Singleton
+
+Đối tượng được khởi tạo một lần duy nhất trong vòng đời của một ứng dụng. Mỗi lần yêu cầu đối tượng, Dependency Injection sẽ cung cấp cùng một thực thể đó.
+
+> Ví dụ: Một lớp ConfigurationManager được sử dụng để quản lý cấu hình ứng dụng. Khi đặt là Singleton, tất cả các thành phần trong ứng dụng sẽ chia sẻ cùng một ConfigurationManager, đảm bảo rằng cấu hình được đồng bộ trên toàn bộ ứng dụng.
+
+### Transient
+
+Mỗi khi đối tượng được yêu cầu, một thực thể mới sẽ được khởi tạo. Điều này có nghĩa là hai yêu cầu khác nhau sẽ nhận được hai đối tượng hoàn toàn độc lập.
+
+> Ví dụ: Một lớp DatabaseConnection cung cấp kết nối đến cơ sở dữ liệu. Khi đặt là Transient, mỗi lần một đối tượng yêu cầu kết nối đến cơ sở dữ liệu, một DatabaseConnection mới sẽ được tạo, đảm bảo rằng không có xung đột giữa các kết nối.
+
+### Scoped
+
+Đối tượng được khởi tạo một lần cho mỗi "scope", thường là mỗi yêu cầu trong môi trường web. Điều này có nghĩa là trong phạm vi một yêu cầu, cùng một thực thể sẽ được sử dụng, nhưng một yêu cầu mới sẽ có một thực thể riêng.
+
+> Ví dụ: Một lớp UserContext quản lý thông tin về người dùng đang tương tác với ứng dụng. Khi đặt là Scoped, mỗi yêu cầu sẽ có một UserContext riêng, đảm bảo rằng dữ liệu người dùng không bị xung đột giữa các yêu cầu.
+
 # DESIGN PATTERN
 
 ## Explain
@@ -39,6 +91,7 @@
 - Repositories and Services: Repositories quản lý việc truy cập dữ liệu cho các thực thể, trong khi Services chứa logic nghiệp vụ không thuộc về một thực thể cụ thể nào.
 
 ### CA
+
 Clean Architecture
 
 - Tách biệt Các mối quan tâm: Clean Architecture nhấn mạnh việc tách biệt rõ ràng các mối quan tâm trong ứng dụng, chẳng hạn như logic nghiệp vụ, giao diện người dùng, lưu trữ dữ liệu, v.v.
@@ -52,6 +105,7 @@ Clean Architecture
 - Nguyên tắc phụ thuộc đảo ngược: Trong Clean Architecture, sự phụ thuộc giữa các thành phần là từ bên ngoài vào bên trong. Điều này có nghĩa là các thành phần ở tầng ngoài cùng (ví dụ: giao diện người dùng) phụ thuộc vào code ở tầng trong cùng (ví dụ: logic nghiệp vụ), chứ không ngược lại.
 
 ### N-Layer
+
 N-Tier Architecture
 
 - Presentation Layer: Đây là lớp giao diện người dùng (UI). Nó chịu trách nhiệm hiển thị dữ liệu cho người dùng và thu thập thông tin nhập từ người dùng. Lớp này tương tác với Business Layer để gửi và nhận dữ liệu.
@@ -61,6 +115,7 @@ N-Tier Architecture
 - Data Access Layer: Lớp này chịu trách nhiệm tương tác với cơ sở dữ liệu hoặc bất kỳ nguồn dữ liệu nào khác. Nó cung cấp một giao diện để Business Layer có thể truy cập và thao tác dữ liệu mà không cần biết chi tiết về cách dữ liệu được lưu trữ và truy xuất.
 
 ### EDA
+
 Event-Driven Architecture
 
 - Event: Là trung tâm của EDA. Một sự kiện là một đối tượng nhẹ, thường chứa thông tin về một thay đổi hoặc hành động nào đó xảy ra trong hệ thống. Ví dụ: một sự kiện có thể là "Đơn hàng mới", "Cập nhật hàng tồn kho", v.v.
@@ -76,6 +131,7 @@ Event-Driven Architecture
 - Scalability & Flexibility: EDA cho phép hệ thống dễ dàng mở rộng và thích ứng với các thay đổi. Các thành phần có thể được thêm vào hoặc thay đổi mà không ảnh hưởng đến phần còn lại của hệ thống.
 
 ### SOA
+
 Service-Oriented Architecture
 
 - Services: Trong SOA, một dịch vụ là một đơn vị chức năng độc lập và tự chứa. Mỗi dịch vụ cung cấp một chức năng kinh doanh cụ thể, như xử lý đơn hàng, quản lý khách hàng, v.v.
