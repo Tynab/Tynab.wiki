@@ -213,3 +213,83 @@ Service-Oriented Architecture
 - Nhược điểm: Quản lý và bảo mật dịch vụ có thể phức tạp.
 
 - Ứng dụng: Hữu ích cho các doanh nghiệp cần tích hợp nhiều hệ thống và dịch vụ.
+
+# MQ
+
+Message Queue
+
+## Explain
+
+### Kafka
+
+- Streaming Data: Kafka cho phép ứng dụng đọc và ghi dữ liệu dưới dạng luồng liên tục. Nó thường được sử dụng trong việc thu thập và xử lý dữ liệu từ nhiều nguồn khác nhau (ví dụ: logs từ máy chủ, dữ liệu từ ứng dụng di động).
+
+- Publish/Subscribe: Giống như RabbitMQ, Kafka hoạt động theo mô hình phát hành và đăng ký. Các nhà sản xuất (producers) gửi thông điệp đến các chủ đề (topics), và người tiêu dùng (consumers) đăng ký để nhận thông điệp từ các chủ đề này.
+
+- Durability and Scalability: Kafka được thiết kế để xử lý dữ liệu lớn và mở rộng dễ dàng. Nó có khả năng lưu trữ dữ liệu trong thời gian dài mà không làm giảm hiệu suất.
+
+- Distributed Nature: Kafka hoạt động trên một cụm máy chủ, giúp tăng cường độ tin cậy và khả năng chịu lỗi. Các thông điệp được sao chép trên nhiều máy chủ để đảm bảo dữ liệu không bị mất khi có sự cố.
+
+### RabbitMQ
+
+- Publish: Một ứng dụng gửi thông điệp (message) đến RabbitMQ. Thông điệp này có thể chứa dữ liệu hoặc thông tin mà ứng dụng muốn truyền đi.
+
+- Queue: RabbitMQ lưu trữ các thông điệp trong các hàng đợi. Hàng đợi đóng vai trò như một kênh chứa, giúp quản lý và lưu trữ thông điệp cho đến khi được xử lý.
+
+- Subscribe: Các ứng dụng khác (consumers) đăng ký nhận thông điệp từ hàng đợi. Khi một thông điệp được gửi đến hàng đợi, RabbitMQ sẽ chuyển nó đến các ứng dụng đã đăng ký.
+
+### Pulsar
+
+- Publish/Subscribe: Pulsar sử dụng mô hình này, nơi các nhà sản xuất (producers) phát hành thông điệp đến các chủ đề (topics), và người tiêu dùng (consumers) đăng ký nhận thông điệp từ các chủ đề đó.
+
+- Streaming Data: Pulsar mạnh mẽ trong việc xử lý dữ liệu dưới dạng luồng, làm cho nó phù hợp cho các ứng dụng cần xử lý dữ liệu thời gian thực như thu thập log, xử lý sự kiện, v.v.
+
+- Scalability and High Reliability: Pulsar được thiết kế để mở rộng dễ dàng, hỗ trợ hàng triệu chủ đề và có khả năng chịu lỗi cao, đảm bảo độ tin cậy trong việc truyền thông điệp.
+
+- Separation of Storage and Computation: Một trong những đặc điểm nổi bật của Pulsar là sự tách biệt giữa lưu trữ dữ liệu và xử lý luồng, giúp tối ưu hóa hiệu suất và linh hoạt trong việc quản lý dữ liệu.
+
+- Multi-tenancy: Pulsar hỗ trợ đa tenancy, cho phép nhiều người dùng hoặc ứng dụng chia sẻ cùng một hệ thống một cách an toàn và cô lập.
+
+### Azure Service Bus
+
+- Messaging: Service Bus cho phép ứng dụng gửi và nhận tin nhắn. Điều này hữu ích trong việc trao đổi dữ liệu giữa các ứng dụng và dịch vụ khác nhau, đặc biệt là trong các hệ thống phức tạp hoặc phân tán.
+
+- Queues and Topics: Service Bus cung cấp hàng đợi (queues) cho việc giao tiếp điểm-điểm (point-to-point) và chủ đề (topics) cho mô hình phát hành/đăng ký (publish/subscribe), giúp quản lý việc phân phối tin nhắn.
+
+- Reliability and Transactions: Nó hỗ trợ giao dịch và bảo đảm tin nhắn không bị mất hoặc gửi trùng lặp, điều này quan trọng trong các giao dịch kinh doanh và ứng dụng quan trọng.
+
+- Integration and Scalability: Dễ dàng tích hợp với các dịch vụ khác của Azure và có khả năng mở rộng để xử lý lượng lớn tin nhắn và giao dịch.
+
+## Compare
+
+### Kafka
+
+- Mục đích chính: Xử lý luồng dữ liệu (stream processing) và hệ thống truyền thông điệp phân tán.
+
+- Mạnh mẽ ở: Xử lý dữ liệu thời gian thực, lượng dữ liệu lớn, độ tin cậy và khả năng mở rộng.
+
+- Ứng dụng: Thích hợp cho việc xây dựng hệ thống thu thập dữ liệu lớn, giám sát, và phân tích dữ liệu thời gian thực.
+
+### RabbitMQ
+
+- Mục đích chính: Truyền thông điệp hướng tin nhắn (message-oriented middleware).
+
+- Mạnh mẽ ở: Linh hoạt, hỗ trợ nhiều giao thức, dễ sử dụng và triển khai.
+
+- Ứng dụng: Thích hợp cho hệ thống cần tích hợp nhiều loại ứng dụng, xử lý giao dịch đơn giản và đảm bảo giao tiếp tin cậy.
+
+### Pulsar:
+
+- Mục đích chính: Hệ thống truyền thông điệp và xử lý luồng dữ liệu phân tán.
+
+- Mạnh mẽ ở: Tách biệt giữa lưu trữ và xử lý, mở rộng linh hoạt, đa tenancy.
+
+- Ứng dụng: Thích hợp cho các hệ thống cần xử lý lượng dữ liệu lớn, phức tạp và đa dạng, cũng như xử lý dữ liệu thời gian thực.
+
+### Azure Service Bus
+
+- Mục đích chính: Dịch vụ truyền thông điệp tích hợp đám mây.
+
+- Mạnh mẽ ở: Tích hợp với các dịch vụ đám mây khác của Microsoft, bảo mật và đáng tin cậy.
+
+- Ứng dụng: Thích hợp cho các giải pháp doanh nghiệp sử dụng các dịch vụ Azure, cần đảm bảo giao tiếp an toàn và quản lý tin nhắn phức tạp.
