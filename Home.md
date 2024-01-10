@@ -96,15 +96,15 @@ Mỗi khi đối tượng được yêu cầu, một thực thể mới sẽ đ�
 
 Clean Architecture
 
-- Tách biệt Các mối quan tâm: Clean Architecture nhấn mạnh việc tách biệt rõ ràng các mối quan tâm trong ứng dụng, chẳng hạn như logic nghiệp vụ, giao diện người dùng, lưu trữ dữ liệu, v.v.
+- Separation of Concerns: Clean Architecture nhấn mạnh việc tách biệt rõ ràng các mối quan tâm trong ứng dụng, chẳng hạn như logic nghiệp vụ, giao diện người dùng, lưu trữ dữ liệu, v.v.
 
-- Cấu trúc hình tròn tập trung: Trong mô hình này, mã nguồn được tổ chức theo các lớp hình tròn, với lõi là các quy tắc nghiệp vụ (business rules) và mỗi lớp ngoại vi phục vụ một mục đích cụ thể (ví dụ: giao diện người dùng, cơ sở dữ liệu, thiết bị ngoại vi). Các lớp ngoại biên phụ thuộc vào các lớp nằm ở trung tâm, chứ không ngược lại.
+- Concentric Circle Structure: Trong mô hình này, mã nguồn được tổ chức theo các lớp hình tròn, với lõi là các quy tắc nghiệp vụ (business rules) và mỗi lớp ngoại vi phục vụ một mục đích cụ thể (ví dụ: giao diện người dùng, cơ sở dữ liệu, thiết bị ngoại vi). Các lớp ngoại biên phụ thuộc vào các lớp nằm ở trung tâm, chứ không ngược lại.
 
-- Tự do về công nghệ: Clean Architecture không ràng buộc với một công nghệ cụ thể nào, cho phép dễ dàng thay đổi hoặc nâng cấp công nghệ mà không ảnh hưởng nhiều đến phần còn lại của hệ thống.
+- Technology Agnosticism: Clean Architecture không ràng buộc với một công nghệ cụ thể nào, cho phép dễ dàng thay đổi hoặc nâng cấp công nghệ mà không ảnh hưởng nhiều đến phần còn lại của hệ thống.
 
-- Ổn định và bảo trì: Với cách tổ chức này, mã nguồn trở nên dễ ổn định và bảo trì hơn. Các thay đổi trong giao diện người dùng hoặc cơ sở dữ liệu có thể được thực hiện mà không ảnh hưởng đến logic nghiệp vụ.
+- Stability and Maintenance: Với cách tổ chức này, mã nguồn trở nên dễ ổn định và bảo trì hơn. Các thay đổi trong giao diện người dùng hoặc cơ sở dữ liệu có thể được thực hiện mà không ảnh hưởng đến logic nghiệp vụ.
 
-- Nguyên tắc phụ thuộc đảo ngược: Trong Clean Architecture, sự phụ thuộc giữa các thành phần là từ bên ngoài vào bên trong. Điều này có nghĩa là các thành phần ở tầng ngoài cùng (ví dụ: giao diện người dùng) phụ thuộc vào code ở tầng trong cùng (ví dụ: logic nghiệp vụ), chứ không ngược lại.
+- Dependency Inversion Principle: Trong Clean Architecture, sự phụ thuộc giữa các thành phần là từ bên ngoài vào bên trong. Điều này có nghĩa là các thành phần ở tầng ngoài cùng (ví dụ: giao diện người dùng) phụ thuộc vào code ở tầng trong cùng (ví dụ: logic nghiệp vụ), chứ không ngược lại.
 
 ### N-Layer
 
